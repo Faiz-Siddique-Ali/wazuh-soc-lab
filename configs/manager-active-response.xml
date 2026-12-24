@@ -1,0 +1,17 @@
+<!-- Add to ossec.conf on the Wazuh manager, then restart the manager -->
+<ossec_config>
+  <!-- Linux: SSH brute force, block for 10 minutes -->
+  <active-response>
+    <command>firewall-drop</command>
+    <location>local</location>
+    <rules_id>5763</rules_id>
+    <timeout>600</timeout>
+  </active-response>
+  <!-- Windows: repeated logon failures, block for 10 minutes -->
+  <active-response>
+    <command>netsh</command>
+    <location>local</location>
+    <rules_id>60204</rules_id>
+    <timeout>600</timeout>
+  </active-response>
+</ossec_config>

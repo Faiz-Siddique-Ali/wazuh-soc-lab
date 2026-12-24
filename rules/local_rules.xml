@@ -1,0 +1,9 @@
+<!-- Add to /var/ossec/etc/rules/local_rules.xml on the manager -->
+<group name="windows,sysmon,">
+  <rule id="100100" level="10">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(powershell|pwsh).*\s-(e|ec|enc|encodedcommand)\s</field>
+    <description>Encoded PowerShell command executed</description>
+    <mitre><id>T1059.001</id></mitre>
+  </rule>
+</group>
